@@ -628,3 +628,9 @@ dialog::backdrop {
 .specs button.done small{color:#90bffe}
 .specs button.failed,.specs button.blocked{opacity:1;border:1px solid #906342;background:#50372b;color:var(--orange)}
 .specs button.failed small,.specs button.blocked small{color:var(--orange)}
+
+.speclabel{display:none;position:absolute;transform:translate(-50%,-50%);font-size:clamp(9px,1.2cqw,15px);padding:.3em .7em;border-radius:6px;border:1px solid #ffffff2a;background:#1b2034e6;color:#aab4c8;font-weight:600;white-space:nowrap;pointer-events:none}
+canvas.three~.speclabel{display:block}
+.speclabel.working{background:#143f39;border-color:var(--mint);color:#c3ffe7}
+.speclabel.done{background:#23364f;color:#90bffe}
+.speclabel.failed,.speclabel.blocked{background:#50372b;color:var(--orange)}

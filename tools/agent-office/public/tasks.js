@@ -78,6 +78,8 @@ export function specBoard(run){
     el.className=state;
     el.querySelector("small").textContent=specText[state]||"Хүлээгдэж байна";
   }
+  for(const el of document.querySelectorAll("[data-spec3d]"))el.className="speclabel "+(specs[el.dataset.spec3d]||"");
+  window.dispatchEvent(new CustomEvent("specs",{detail:specs}));
 }
 // A repeatable, local simulation. No tracker writes or external requests.
 export function demoData(start){

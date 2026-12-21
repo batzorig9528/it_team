@@ -265,7 +265,40 @@ function robot(color){
   }
   robots.push(g);
 }
+const specRoles=["architect","devops","security","designer","dba"];
+const specColors=[0x18ad99,0xf17261,0x9675df,0xffb42b,0x59a5ff];
+const specStations=[];
+const specTone={"":0x3a4256,working:0x54e9b7,done:0x7fb0ff,failed:0xff9a62,blocked:0xff9a62};
+function annex(){
+  // A second, smaller room in front of the office for on-demand specialists.
+  block(set,0,-.31,7.15,17.4,.65,3.8,0x3a5974,.19);
+  block(set,0,-.12,7.15,17.35,.28,3.75,0xdf885a,.08);
+  block(set,0,.035,7.15,17.2,.095,3.6,0xf4bd88,.03);
+  block(set,0,.8,5.38,17.25,1.6,.2,0x8dc6c7,.05);
+  block(set,0,1.62,5.38,17.4,.12,.34,0x478692);
+  specRoles.forEach((role,i)=>{
+    const c=specColors[i],g=group(set,(i-2)*3.35,0,7.45);
+    const trim=new T.Color(c).lerp(new T.Color(0xffffff),.32);
+    block(g,0,.115,0,2.9,.065,2.2,c,.03);
+    block(g,0,.15,0,2.7,.02,2,trim.getHex(),.01);
+    block(g,0,.74,-.2,2.3,.14,1.0,lightWood,.05);
+    block(g,-1,.36,-.2,.2,.72,.9,ivory);block(g,1,.36,-.2,.2,.72,.9,ivory);
+    block(g,0,1.22,-.45,1.15,.8,.1,ink);
+    const screenMat=new T.MeshBasicMaterial({color:specTone[""]});
+    const screen=new T.Mesh(new T.BoxGeometry(1.0,.64,.03),screenMat);
+    place(g,screen,0,1.22,-.39);
+    block(g,0,.86,-.45,.2,.2,.14,ink);
+    block(g,0,.83,.1,.7,.04,.28,ivory,.02);
+    const status=block(g,0,.64,.35,1.7,.1,.05,light(mint));
+    round(g,0,.45,.95,.34,.1,c,.3);round(g,0,.25,.95,.07,.3,ink);
+    pot(g,1.1,.8,-.2,.3);
+    const anchor=place(g,new T.Object3D(),0,.1,1.65);
+    specStations.push({role,screen,screenMat,status,anchor,el:document.querySelector('[data-spec3d="'+role+'"]')});
+  });
+}
+let specState={};
 architecture();
+annex();
 workstation(0,-3.85,-2.02);
 workstation(1,3.85,-2.02);
 workstation(2,-3.85,2.37);
@@ -281,7 +314,7 @@ sun.shadow.mapSize.set(1536,1536);
 place(scene,new T.DirectionalLight(0xbadfff,1.17),6,5,-6);
 
 // Batch repeated static bricks without combining animated eyes, hands or cursors.
-const dynamic=new Set(desks.flatMap(d=>[d.head,...d.arms,d.cursor,d.status]));
+const dynamic=new Set([...desks.flatMap(d=>[d.head,...d.arms,d.cursor,d.status]),...specStations.flatMap(s=>[s.screen,s.status])]);
 const batches=new Map();
 function collect(node){
   if(dynamic.has(node)) return;
@@ -309,16 +342,22 @@ const reduced=matchMedia("(prefers-reduced-motion: reduce)");
 function frame(){
   const aspect=canvas.clientWidth/canvas.clientHeight;
   if(!Number.isFinite(aspect)||!aspect)return;
-  const half=Math.max(9.94, (10.55*Math.sin(pitch)+4.84*Math.cos(pitch)+12*Math.abs(Math.sin(yaw))*Math.sin(pitch))/2*aspect)/zoom;
+  const half=Math.max(9.94, (14.4*Math.sin(pitch)+4.84*Math.cos(pitch)+12*Math.abs(Math.sin(yaw))*Math.sin(pitch))/2*aspect)/zoom;
   Object.assign(camera,{left:-half,right:half,top:half/aspect,bottom:-half/aspect});
-  camera.position.set(Math.sin(yaw)*Math.cos(pitch)*27,1.7+Math.sin(pitch)*27,Math.cos(yaw)*Math.cos(pitch)*27);
-  camera.lookAt(0,1.7,0);
+  camera.position.set(Math.sin(yaw)*Math.cos(pitch)*27,1.7+Math.sin(pitch)*27,1.9+Math.cos(yaw)*Math.cos(pitch)*27);
+  camera.lookAt(0,1.7,1.9);
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld();
   for(const d of desks){
     d.anchor.getWorldPosition(point).project(camera);
     d.el.style.left=clamp(50*(point.x+1),16,84)+"%";
     d.el.style.top=clamp(50*(1-point.y),5,94)+"%";
+  }
+  for(const s of specStations){
+    if(!s.el)continue;
+    s.anchor.getWorldPosition(point).project(camera);
+    s.el.style.left=clamp(50*(point.x+1),8,92)+"%";
+    s.el.style.top=clamp(50*(1-point.y),5,96)+"%";
   }
   dirty=true;
 }
@@ -368,6 +407,11 @@ function animate(now){
     d.eyes.forEach(eye=>eye.scale.y=phase%4.6<.135?.1:1);
     d.arms.forEach((arm,j)=>arm.rotation.x=working?.07+.105*Math.sin(phase*14+j*Math.PI):0);
   });
+  for(const s of specStations){
+    const st=specState[s.role]||"";
+    s.screenMat.color.setHex(specTone[st]??specTone[""]);
+    s.status.visible=st==="working";
+  }
   robots.forEach((g,i)=>{
     g.visible=workers.includes(i?"codex":"claude");
     g.position.set(i?.5:-.5,.2+Math.sin(t*3+i)*.06,(i?1:-1)*1.57+Math.sin(t*.82)*1.58);
@@ -377,5 +421,6 @@ function animate(now){
   dirty=false;
 }
 renderer.setAnimationLoop(animate);
+window.addEventListener("specs",e=>{specState=e.detail||{};dirty=true;});
 export function draw(roles){active=roles;dirty=true;}
 export function setWorkers(list){workers=list;dirty=true;}
