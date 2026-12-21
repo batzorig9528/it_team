@@ -10,11 +10,15 @@ Claude Code-д зориулсан багийн хөгжүүлэлтийн skill,
 
 Node.js 20+ шаардлагатай.
 
+Репог өөрөө clone хийсний дараа тэр хавтсанд орж суулгана:
+
 ```sh
-git clone <энэ репогийн URL> dev-team
-cd dev-team
+git clone https://github.com/batzorig9528/it_team.git
+cd it_team
 node install.mjs
 ```
+
+Репо аль хэдийн clone хийгдсэн бол зөвхөн `cd` хийж `node install.mjs`-ийг ажиллуулахад хангалттай. Clone хийсэн хавтсаа устгаж болно, учир нь суулгасан файлууд `~/.claude` руу хуулагдсан байдаг.
 
 Суулгах скрипт:
 - `skills/dev-team` → `~/.claude/skills/dev-team`
@@ -49,6 +53,11 @@ node install.mjs
 
 Мэргэжлийн агентууд самбарын "Хажуугийн өрөө"-нд харагдана. Эдгээр нь deploy, push хийхгүй, нууц түлхүүрт хүрэхгүй.
 
-## Хөгжүүлэлт
+## Шинэчлэх
 
-`tools/agent-office/` доторх засварыг суулгахын тулд `node install.mjs`-ийг дахин ажиллуулна.
+Clone хийсэн хавтсандаа шинэ өөрчлөлтийг татаад суулгана:
+
+```sh
+git pull
+node install.mjs
+```
