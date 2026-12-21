@@ -1,0 +1,10 @@
+{
+  "name": "dev-team",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Claude Code dev-team skill, agents and a local dashboard",
+  "scripts": { "install-global": "node install.mjs", "office": "node tools/agent-office/server.mjs" },
+  "dependencies": { "three": "0.180.0" },
+  "engines": { "node": ">=20" }
+}
