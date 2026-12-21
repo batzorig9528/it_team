@@ -619,7 +619,7 @@ dialog::backdrop {
 .side #sideNote{color:var(--muted,#8b96ad);font-size:12px}
 .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .specs button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;background:transparent;color:inherit;font:inherit;opacity:.55;cursor:default}
-.specs button i{grid-row:1/3;font-style:normal;font-size:22px}
+.specs button .ic{grid-row:1/3;font-style:normal;font-size:22px}
 .specs button b{font-size:13px}
 .specs button small{font-size:11px;color:var(--muted,#8b96ad)}
 .specs button.working{opacity:1;border:1px solid #2f7d6b;background:#1c493f;color:#93f9d2}
