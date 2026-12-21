@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/icon.svg" />
+    <title>Agent Office · Багийн өрөө</title>
+    <link rel="stylesheet" href="/office.css" />
+    <script type="module" src="/office.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg
+            width="33"
+            height="33"
+            viewBox="0 0 32 32"
+            aria-hidden="true"
+            shape-rendering="crispEdges"
+          >
+            <path fill="#93eccb" d="M4 29V7h4V3h16v4h4v22h-9v-7h-6v7z" />
+            <path
+              fill="#172335"
+              d="M9 9h5v4H9zm9 0h5v4h-5zM9 16h5v3H9zm9 0h5v3h-5z"
+            /></svg
+          >Agent Office
+        </div>
+        <span id="project"></span>
+        <div class="mode">
+          <button id="live" aria-pressed="true"><i></i>Шууд</button
+          ><button id="demo" aria-pressed="false">Демо</button>
+        </div>
+        <button
+          id="help"
+          class="icon"
+          aria-label="Ашиглах заавар"
+          title="Ашиглах заавар"
+        >
+          ?
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <h1>Багийн өрөө</h1>
+        <span id="connection" role="status">Холбогдож байна…</span
+        ><time id="clock"></time>
+      </div>
+      <div class="layout">
+        <section class="card office" id="room" aria-label="Виртуал оффис">
+          <div class="sources">
+            <button id="claude" data-source="claude">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  stroke="#fc996c"
+                  stroke-width="2.6"
+                  d="M12 1v22M1 12h22M4 4l16 16M4 20 20 4M2 8l20 8M8 2l8 20M2 16l20-8M8 22l8-20"
+                /></svg
+              >Claude Code<small></small>
+            </button>
+            <button id="codex" data-source="codex">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  stroke="#87b9ff"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.2"
+                  fill="none"
+                  d="M8 19H6a5 5 0 0 1-1-10 7 7 0 0 1 14-1 6 6 0 0 1-1 11h-5M8 10l3 3-3 3m6-1h3"
+                /></svg
+              >Codex<small></small>
+            </button>
+            <button
+              class="icon"
+              id="expand"
+              aria-label="Томруулах"
+              title="Томруулах"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" />
+              </svg>
+            </button>
+          </div>
+          <div class="scene">
+            <canvas
+              width="480"
+              height="272"
+              aria-label="Дөрвөн ажлын байртай оффис"
+            ></canvas>
+            <button data-desk="dev">Хөгжүүлэгч</button
+            ><button data-desk="qa">QA инженер</button>
+            <button data-desk="review">Ахлах инженер</button
+            ><button data-desk="po">Product Owner</button>
+          </div>
+          <div id="camera" hidden role="group" aria-label="3D камер">
+            <span>3D</span>
+            <button value="left" title="Зүүн эргүүлэх" aria-label="Зүүн эргүүлэх">↶</button>
+            <button value="right" title="Баруун эргүүлэх" aria-label="Баруун эргүүлэх">↷</button>
+            <button value="out" title="Холдуулах" aria-label="Холдуулах">−</button>
+            <button value="in" title="Ойртуулах" aria-label="Ойртуулах">+</button>
+            <button value="reset" title="Анхны харагдац" aria-label="Анхны харагдац">⟲</button>
+          </div>
+        </section>
+        <section class="card pipeline">
+          <div class="row">
+            <h2 id="flowTitle">Ажлын явц</h2>
+            <span id="progress"></span>
+          </div>
+          <select id="runs" aria-label="Ажил сонгох" hidden></select>
+          <progress id="bar" hidden aria-label="Батлагдсан даалгавар"></progress>
+          <div id="tasks" hidden></div>
+          <div id="steps"></div>
+          <div id="note"></div>
+        </section>
+      </div>
+      <section class="card side" id="side" aria-label="Хажуугийн өрөө">
+        <div class="row">
+          <h2>Хажуугийн өрөө</h2>
+          <span id="sideNote">Мэргэжлийн агентууд зөвхөн дуудагдсан үедээ ажиллана</span>
+        </div>
+        <div class="specs">
+          <button data-spec="architect"><i>🏛</i><b>Архитектор</b><small>Хүлээгдэж байна</small></button>
+          <button data-spec="devops"><i>🛠</i><b>DevOps</b><small>Хүлээгдэж байна</small></button>
+          <button data-spec="security"><i>🛡</i><b>Аюулгүй байдал</b><small>Хүлээгдэж байна</small></button>
+          <button data-spec="designer"><i>🎨</i><b>Дизайнер</b><small>Хүлээгдэж байна</small></button>
+          <button data-spec="dba"><i>🗄</i><b>DBA</b><small>Хүлээгдэж байна</small></button>
+        </div>
+      </section>
+      <section class="card history">
+        <div class="row">
+          <h2>Үйлдлийн түүх</h2>
+          <div id="filters">
+            <button data-filter="all" aria-pressed="true">Бүгд</button
+            ><button data-filter="claude">Claude Code</button
+            ><button data-filter="codex">Codex</button>
+          </div>
+        </div>
+        <div id="feed"></div>
+      </section>
+    </main>
+    <dialog>
+      <div class="row">
+        <h2 id="title"></h2>
+        <button class="icon" id="close" aria-label="Хаах">×</button>
+      </div>
+      <div id="detail"></div>
+    </dialog>
+  </body>
+</html>

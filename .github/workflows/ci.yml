@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  install:
+    name: install on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax check
+        shell: bash
+        run: |
+          for f in install.mjs tools/agent-office/*.mjs; do node --check "$f"; done
+      - name: Install into a temporary Claude config
+        shell: bash
+        run: |
+          export CLAUDE_CONFIG_DIR="$RUNNER_TEMP/claude"
+          node install.mjs
+          test -f "$CLAUDE_CONFIG_DIR/skills/dev-team/SKILL.md"
+          test -f "$CLAUDE_CONFIG_DIR/agents/team-developer.md"
+          test -f "$CLAUDE_CONFIG_DIR/dev-team/node_modules/three/build/three.module.min.js"
+      - name: Tracker smoke test
+        shell: bash
+        run: |
+          export CLAUDE_CONFIG_DIR="$RUNNER_TEMP/claude"
+          T="$CLAUDE_CONFIG_DIR/dev-team/tools/agent-office/team.mjs"
+          ID=$(node "$T" start claude "Smoke test" | node -e 'process.stdin.on("data",d=>console.log(JSON.parse(d).id))')
+          node "$T" "$ID" brief pass
+          node "$T" "$ID" spec security start
+          node "$T" "$ID" status
